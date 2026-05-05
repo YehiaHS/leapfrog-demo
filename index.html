@@ -3,433 +3,445 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leapfrog | Ideas That Work</title>
-    
-    <!-- Premium Typography -->
+    <title>Leapfrog | Advertising Agency - Ideas That Work</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@100;300;400;500;600;700;800&family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Scripts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        brand: {
-                            emerald: '#00A859',
-                        }
+                        emerald: '#00A859',
+                        dark: '#0a0a0a',
+                        surface: '#121212'
                     },
                     fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
-                        display: ['Syne', 'sans-serif'],
-                        arabic: ['Cairo', 'sans-serif'],
-                    },
-                    animation: {
-                        'spin-slow': 'spin 12s linear infinite',
-                        'marquee': 'marquee 40s linear infinite',
-                    },
-                    keyframes: {
-                        marquee: {
-                            '0%': { transform: 'translateX(0)' },
-                            '100%': { transform: 'translateX(-50%)' }
-                        }
+                        syne: ['Syne', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif']
                     }
                 }
             }
         }
     </script>
-
-    <style type="text/css">
+    <style>
         :root {
-            --brand-emerald: #00A859;
-            --cursor-size: 20px;
+            --emerald: #00A859;
         }
 
         body {
-            background-color: #050505;
+            background-color: #0a0a0a;
             color: #ffffff;
+            font-family: 'Outfit', sans-serif;
             overflow-x: hidden;
             cursor: none;
         }
 
-        /* Custom Emerald Cursor */
-        #custom-cursor {
-            position: fixed;
-            width: var(--cursor-size);
-            height: var(--cursor-size);
-            background: var(--brand-emerald);
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            background: var(--emerald);
             border-radius: 50%;
+            position: fixed;
             pointer-events: none;
             z-index: 9999;
             mix-blend-mode: difference;
-            transition: transform 0.15s ease-out, background 0.3s ease;
-        }
-
-        .cursor-hover {
-            transform: scale(4);
-            background: rgba(0, 168, 89, 0.5) !important;
-        }
-
-        /* Sophisticated Scrollbar */
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: #000; }
-        ::-webkit-scrollbar-thumb { background: var(--brand-emerald); }
-
-        /* Typography Utilities */
-        .font-display { font-family: 'Syne', sans-serif; }
-        .font-arabic { font-family: 'Cairo', sans-serif; }
-        
-        /* Parallax & Reveal */
-        .reveal-up { opacity: 0; transform: translateY(50px); }
-        
-        .project-card-inner {
-            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        
-        .project-card:hover .project-card-inner {
-            transform: scale(1.05) translateY(-10px);
-        }
-
-        /* RTL Handling */
-        [dir="rtl"] .font-display { font-family: 'Cairo', sans-serif; font-weight: 900; }
-        [dir="rtl"] .tracking-tighter { tracking: normal; }
-
-        /* Video Background */
-        .video-bg {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            min-width: 100%;
-            min-height: 100%;
-            width: auto;
-            height: auto;
-            z-index: 0;
-            object-fit: cover;
-            opacity: 0.4;
+            transition: transform 0.1s ease;
         }
 
         .glass {
             background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .text-outline {
-            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
-            color: transparent;
+        .text-reveal {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
         }
 
-        .noise-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 90;
-            pointer-events: none;
-            opacity: 0.04;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/feFilter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        .hero-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .hero-video-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.4), rgba(10,10,10,1));
+        }
+
+        .client-grid img {
+            filter: grayscale(100%) invert(1);
+            opacity: 0.5;
+            transition: all 0.4s ease;
+        }
+
+        .client-grid img:hover {
+            filter: grayscale(0%) invert(0);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .arabic {
+            direction: rtl;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .service-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--emerald);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--emerald);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--emerald);
         }
     </style>
 </head>
-<body class="selection:bg-brand-emerald selection:text-white">
-    <div id="custom-cursor"></div>
-    <div class="noise-overlay"></div>
+<body class="bg-dark selection:bg-emerald selection:text-white">
+    <div class="custom-cursor" id="cursor"></div>
 
-    <!-- Nav -->
-    <nav class="fixed top-0 w-full z-[100] px-6 py-8 flex justify-between items-center mix-blend-difference">
-        <a href="#" class="group">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-brand-emerald rounded-full flex items-center justify-center overflow-hidden">
-                    <img src="https://leapfrog.com.eg/wp-content/uploads/2024/08/Leapfrog-512-2.jpg" alt="L" class="w-full h-full object-cover scale-150 brightness-0 invert">
-                </div>
-                <span class="font-display font-bold text-xl tracking-tighter uppercase text-white">Leapfrog</span>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass py-6">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3">
+                <img src="https://leapfrog.com.eg/wp-content/uploads/2024/08/Leapfrog-512-2-300x300.jpg" alt="Leapfrog Logo" class="h-12 w-12 rounded-full">
+                <span class="font-syne font-bold text-2xl tracking-tighter uppercase">Leapfrog</span>
+            </a>
+            <div class="hidden md:flex gap-12 font-syne font-medium uppercase text-sm tracking-widest">
+                <a href="#about" class="nav-link relative">About</a>
+                <a href="#services" class="nav-link relative">Services</a>
+                <a href="#clients" class="nav-link relative">Clients</a>
+                <a href="#team" class="nav-link relative">Team</a>
+                <button onclick="toggleLang()" class="text-emerald hover:opacity-70 transition-opacity" id="lang-toggle">AR</button>
             </div>
-        </a>
-        
-        <div class="flex items-center gap-8">
-            <button onclick="toggleLanguage()" class="group relative overflow-hidden px-6 py-2 glass rounded-full">
-                <span id="lang-btn-text" class="relative z-10 font-display text-[10px] font-bold uppercase tracking-widest text-white group-hover:text-black transition-colors">Arabic</span>
-                <div class="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
-            </button>
-            <div class="h-8 w-[1px] bg-white/20"></div>
-            <button class="group">
-                <i data-lucide="menu" class="text-white w-6 h-6 group-hover:text-brand-emerald transition-colors"></i>
-            </button>
         </div>
     </nav>
 
-    <!-- Hero -->
-    <section class="relative h-screen flex items-center justify-center overflow-hidden">
-        <video autoplay muted loop playsinline class="video-bg">
-            <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-emerald-green-and-black-fluid-motion-42618-large.mp4" type="video/mp4">
-        </video>
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center px-6 overflow-hidden">
+        <div class="hero-video-container">
+            <!-- Using a placeholder abstract video for high-end feel -->
+            <video autoplay muted loop playsinline class="w-full h-full object-cover">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-emerald-green-and-white-smoke-24151-large.mp4" type="video/mp4">
+            </video>
+        </div>
         
-        <div class="relative z-10 text-center px-6">
-            <div class="overflow-hidden mb-4">
-                <p id="hero-label" class="hero-reveal font-display text-brand-emerald text-sm font-bold uppercase tracking-[0.4em]">Integrated Marketing Agency</p>
-            </div>
-            <h1 id="hero-title" class="font-display text-[14vw] md:text-[10vw] font-black leading-[0.85] uppercase tracking-tighter mb-8">
-                <div class="overflow-hidden"><span class="hero-reveal inline-block">Ideas That</span></div>
-                <div class="overflow-hidden"><span class="hero-reveal inline-block text-outline">Work</span></div>
+        <div class="max-w-7xl mx-auto text-center z-10">
+            <h1 class="font-syne text-7xl md:text-9xl font-extrabold uppercase leading-none tracking-tighter text-reveal mb-8" id="hero-title">
+                Ideas That <span class="text-emerald">Work.</span>
             </h1>
-            <div class="max-w-xl mx-auto overflow-hidden">
-                <p id="hero-sub" class="hero-reveal text-white/60 text-lg md:text-xl font-light leading-relaxed">
-                    Specializing in Events & Marketing. One jump ahead of the competition. 
-                </p>
-            </div>
-            
-            <div class="mt-12 hero-reveal">
-                <a href="#team" class="inline-block px-10 py-5 bg-brand-emerald text-black font-display font-black uppercase tracking-widest text-xs hover:bg-white transition-all duration-500 rounded-sm">
-                    Explore The Collective
-                </a>
+            <p class="font-outfit text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto opacity-0 translate-y-10" id="hero-sub">
+                A group of passionate & creative collaborators delivering exceptional expertise across Africa, Middle East & GCC.
+            </p>
+            <div class="mt-12 flex justify-center gap-6 opacity-0 translate-y-10" id="hero-cta">
+                <a href="#services" class="bg-emerald text-white px-10 py-4 rounded-full font-syne font-bold uppercase tracking-widest hover:scale-105 transition-transform">Explore</a>
             </div>
         </div>
 
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-40">
-            <div class="w-[1px] h-12 bg-gradient-to-b from-brand-emerald to-transparent"></div>
-            <span class="text-[8px] uppercase tracking-[0.5em] font-bold">Scroll</span>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
         </div>
     </section>
 
-    <!-- Marquee -->
-    <section class="py-12 bg-white text-black overflow-hidden select-none border-y border-white/10">
-        <div class="flex whitespace-nowrap animate-marquee">
-            <div class="flex gap-24 items-center px-12 font-display text-6xl md:text-8xl font-black uppercase italic tracking-tighter">
-                <span>Events</span> <span>•</span> <span>Marketing</span> <span>•</span> <span>Fabrication</span> <span>•</span> <span>Branding</span> <span>•</span> <span>Activation</span> <span>•</span>
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 bg-dark">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div class="relative">
+                    <div class="absolute -top-20 -left-20 w-64 h-64 bg-emerald/10 rounded-full blur-3xl"></div>
+                    <h2 class="font-syne text-5xl md:text-7xl font-bold uppercase mb-12" id="about-heading">The <span class="text-emerald">Narrative.</span></h2>
+                    <div class="font-outfit text-xl text-gray-300 space-y-8 leading-relaxed" id="about-content">
+                        <p>Since 1999 A2Z has created Content across the Middle East & Africa Regions. In 2005 we created Leapfrog—offering a wide range of Creative Solutions in the areas of Event Management, Advertising, Marketing, Graphic Design, Film Production & Content Development, Digital, Fabrication & Construction, Internal Branding Communications, and Activations.</p>
+                        <p>In 2010 we created our Dubai Hub A2Z Leapfrog. In 2012 we created A2Z Production, a Fabrication Facility for Event Branding & Construction. In 2018 we partnered with Jiuzhou Planning to become part of their International Network. In 2023 we partnered with Protouch to create our Saudi Arabian Hub in Riyadh.</p>
+                    </div>
+                </div>
+                <div class="glass p-12 rounded-3xl border-emerald/20">
+                    <div class="space-y-12">
+                        <div class="flex items-start gap-6">
+                            <span class="font-syne text-emerald text-4xl font-bold">01</span>
+                            <div>
+                                <h3 class="font-syne text-2xl font-bold mb-2 uppercase">Vision</h3>
+                                <p class="text-gray-400">Be one jump ahead of the competition with unique range of fully integrated services.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-6">
+                            <span class="font-syne text-emerald text-4xl font-bold">02</span>
+                            <div>
+                                <h3 class="font-syne text-2xl font-bold mb-2 uppercase">Mission</h3>
+                                <p class="text-gray-400">Turn every event into a unique experience, ownable story & unforgettable moment.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="flex gap-24 items-center px-12 font-display text-6xl md:text-8xl font-black uppercase italic tracking-tighter">
-                <span>Events</span> <span>•</span> <span>Marketing</span> <span>•</span> <span>Fabrication</span> <span>•</span> <span>Branding</span> <span>•</span> <span>Activation</span> <span>•</span>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-32 px-6 bg-surface">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+                <h2 class="font-syne text-5xl md:text-8xl font-bold uppercase leading-none" id="services-heading">Our <span class="text-emerald">Power.</span></h2>
+                <p class="text-gray-400 max-w-md font-outfit text-lg">Integrated solutions covering a wide range of brands utilizing ATL & BTL delivery methods.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card glass p-10 rounded-3xl">
+                    <div class="w-16 h-16 bg-emerald/20 flex items-center justify-center rounded-2xl mb-8">
+                        <svg class="w-8 h-8 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-width="2"/></svg>
+                    </div>
+                    <h3 class="font-syne text-3xl font-bold mb-4 uppercase">Fabrication</h3>
+                    <p class="text-gray-400 leading-relaxed">Exhibition stand & event contractor. Concept development, Event Production, Graphic Design & Printing, Project Management, Audio-Visual, Kiosk & Pop Up Displays, Retail Displays.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card glass p-10 rounded-3xl">
+                    <div class="w-16 h-16 bg-emerald/20 flex items-center justify-center rounded-2xl mb-8">
+                        <svg class="w-8 h-8 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-width="2"/></svg>
+                    </div>
+                    <h3 class="font-syne text-3xl font-bold mb-4 uppercase">Event Management</h3>
+                    <p class="text-gray-400 leading-relaxed">Gala Dinners, Employee Events, Corporate Events, Hybrid Events, Product Launches, Team Building, Conferences & Exhibitions, Entertainment Booking.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card glass p-10 rounded-3xl">
+                    <div class="w-16 h-16 bg-emerald/20 flex items-center justify-center rounded-2xl mb-8">
+                        <svg class="w-8 h-8 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" stroke-width="2"/></svg>
+                    </div>
+                    <h3 class="font-syne text-3xl font-bold mb-4 uppercase">Advertising</h3>
+                    <p class="text-gray-400 leading-relaxed">Integrated campaigns covering wide range of brands. Brand & Identity Development, Content Strategy, Creative for Outdoor, TV, Radio, Print, and Digital.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card glass p-10 rounded-3xl">
+                    <div class="w-16 h-16 bg-emerald/20 flex items-center justify-center rounded-2xl mb-8">
+                        <svg class="w-8 h-8 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-width="2"/></svg>
+                    </div>
+                    <h3 class="font-syne text-3xl font-bold mb-4 uppercase">Activations</h3>
+                    <p class="text-gray-400 leading-relaxed">Brand Activations allowing consumers to experience creative interactive experiences. Exterior & Interior, Mall, Exhibition, and Event activations.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card glass p-10 rounded-3xl">
+                    <div class="w-16 h-16 bg-emerald/20 flex items-center justify-center rounded-2xl mb-8">
+                        <svg class="w-8 h-8 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-width="2"/></svg>
+                    </div>
+                    <h3 class="font-syne text-3xl font-bold mb-4 uppercase">Content Creation</h3>
+                    <p class="text-gray-400 leading-relaxed">Distinctive & Innovative Corporate Documentaries & Commercials. TV Commercials, 2D & 3D Animation, Photography, Post-production.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card glass p-10 rounded-3xl">
+                    <div class="w-16 h-16 bg-emerald/20 flex items-center justify-center rounded-2xl mb-8">
+                        <svg class="w-8 h-8 text-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-width="2"/></svg>
+                    </div>
+                    <h3 class="font-syne text-3xl font-bold mb-4 uppercase">Internal Branding</h3>
+                    <p class="text-gray-400 leading-relaxed">Building your brand from the inside out. Strategy & creativity for Office, Instore, and Factory environments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section id="clients" class="py-32 px-6 bg-dark">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="font-syne text-5xl md:text-8xl font-bold uppercase mb-24" id="clients-heading">The <span class="text-emerald">Network.</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12 client-grid">
+                <img src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg" alt="TikTok" class="h-12 w-full object-contain">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Yahoo%21_%282019%29.svg" alt="Yahoo" class="h-12 w-full object-contain">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/Exxon_Mobil_Logo.svg" alt="ExxonMobil" class="h-12 w-full object-contain">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d1/IBM_logo.svg" alt="IBM" class="h-12 w-full object-contain">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Twitter_bird_logo_2012.svg" alt="Twitter" class="h-12 w-full object-contain">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="h-12 w-full object-contain">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" class="h-12 w-full object-contain">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Intel_logo_%282020%29.svg" alt="Intel" class="h-12 w-full object-contain">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" class="h-12 w-full object-contain">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix" class="h-12 w-full object-contain">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" class="h-12 w-full object-contain">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" alt="Meta" class="h-12 w-full object-contain">
+            </div>
+            <div class="mt-20 font-syne text-gray-500 uppercase tracking-widest text-sm" id="clients-list">
+                SAP | MOT | AMD | ADOBE | HONDA | IN-DRIVER | SPLUNK | MSN | SCHINDLER | SEAGATE | EPSON | DMG | BIODERMA | INTELCIA | NOVARTIS | RIYADH METRO | RED HAT | ROCHE | P&G | NMDC | BBI | CONNECT ADS | CARRIER | HIMEL | GE HEALTHCARE | ZITOUNA | VMWARE | SOFTSERVE | JOHNSON & JOHNSON | BAJAJ
             </div>
         </div>
     </section>
 
     <!-- Team Section -->
-    <section id="team" class="py-40 relative bg-[#050505]">
-        <div class="container mx-auto px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-32 items-end">
-                <div class="lg:col-span-8">
-                    <h2 id="team-header" class="reveal-up font-display text-7xl md:text-9xl font-black uppercase tracking-tighter leading-[0.8]">
-                        The <br><span class="text-brand-emerald">Architects</span>
-                    </h2>
-                </div>
-                <div class="lg:col-span-4">
-                    <p class="reveal-up text-white/40 text-lg leading-relaxed mb-8">
-                        The visionary minds steering Leapfrog toward unparalleled excellence in the MENA region.
-                    </p>
-                    <div class="reveal-up flex items-center gap-4 text-brand-emerald font-bold text-xs uppercase tracking-[0.3em]">
-                        <span class="w-12 h-[1px] bg-brand-emerald"></span>
-                        Our Leadership
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <section id="team" class="py-32 px-6 bg-surface">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-syne text-5xl md:text-8xl font-bold uppercase mb-24" id="team-heading">The <span class="text-emerald">Minds.</span></h2>
+            <div class="grid md:grid-cols-4 gap-8">
                 <!-- Rob -->
-                <div class="reveal-up project-card group" style="transition-delay: 0.1s">
-                    <div class="project-card-inner relative aspect-[3/4] overflow-hidden rounded-sm bg-zinc-900">
-                        <img src="https://leapfrog.com.eg/wp-content/uploads/2023/07/WhatsApp-Image-2023-07-24-at-15.17.27.jpg" alt="Rob Bannochie" class="absolute inset-0 w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
-                        <div class="absolute bottom-0 left-0 p-8 w-full">
-                            <p class="text-brand-emerald font-bold text-[10px] uppercase tracking-widest mb-1">CEO & Founder</p>
-                            <h3 class="font-display text-2xl font-bold uppercase tracking-tight text-white">Rob Bannochie</h3>
-                        </div>
+                <div class="group">
+                    <div class="relative aspect-square overflow-hidden rounded-3xl mb-6">
+                        <img src="https://leapfrog.com.eg/wp-content/uploads/2023/07/WhatsApp-Image-2023-07-24-at-15.17.27.jpg" alt="Rob Bannochie" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-110 group-hover:scale-100">
+                        <div class="absolute inset-0 bg-emerald/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     </div>
+                    <h3 class="font-syne text-2xl font-bold uppercase">Rob Bannochie</h3>
+                    <p class="text-emerald font-outfit uppercase tracking-widest text-sm">Leapfrog CEO</p>
                 </div>
-
                 <!-- Inji -->
-                <div class="reveal-up project-card group" style="transition-delay: 0.2s">
-                    <div class="project-card-inner relative aspect-[3/4] overflow-hidden rounded-sm bg-zinc-900">
-                        <img src="https://leapfrog.com.eg/wp-content/uploads/2023/11/PHOTO-2023-05-21-21-13-03.jpg" alt="Inji Helaly" class="absolute inset-0 w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
-                        <div class="absolute bottom-0 left-0 p-8 w-full">
-                            <p class="text-brand-emerald font-bold text-[10px] uppercase tracking-widest mb-1">Managing Partner</p>
-                            <h3 class="font-display text-2xl font-bold uppercase tracking-tight text-white">Inji Helaly</h3>
-                        </div>
+                <div class="group">
+                    <div class="relative aspect-square overflow-hidden rounded-3xl mb-6">
+                        <img src="https://leapfrog.com.eg/wp-content/uploads/2023/11/PHOTO-2023-05-21-21-13-03.jpg" alt="Inji Helaly" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-110 group-hover:scale-100">
+                        <div class="absolute inset-0 bg-emerald/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     </div>
+                    <h3 class="font-syne text-2xl font-bold uppercase">Inji Helaly</h3>
+                    <p class="text-emerald font-outfit uppercase tracking-widest text-sm">Managing Director</p>
                 </div>
-
                 <!-- Sami -->
-                <div class="reveal-up project-card group" style="transition-delay: 0.3s">
-                    <div class="project-card-inner relative aspect-[3/4] overflow-hidden rounded-sm bg-zinc-900">
-                        <img src="https://leapfrog.com.eg/wp-content/uploads/2023/08/Sami-Katcha.jpg" alt="Sami Katcha" class="absolute inset-0 w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
-                        <div class="absolute bottom-0 left-0 p-8 w-full">
-                            <p class="text-brand-emerald font-bold text-[10px] uppercase tracking-widest mb-1">Creative Director</p>
-                            <h3 class="font-display text-2xl font-bold uppercase tracking-tight text-white">Sami Katcha</h3>
-                        </div>
+                <div class="group">
+                    <div class="relative aspect-square overflow-hidden rounded-3xl mb-6">
+                        <img src="https://leapfrog.com.eg/wp-content/uploads/2023/08/Sami-Katcha.jpg" alt="Sami Katcha" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-110 group-hover:scale-100">
+                        <div class="absolute inset-0 bg-emerald/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     </div>
+                    <h3 class="font-syne text-2xl font-bold uppercase">Sami Katcha</h3>
+                    <p class="text-emerald font-outfit uppercase tracking-widest text-sm">Production Director</p>
                 </div>
-
                 <!-- Gilan -->
-                <div class="reveal-up project-card group" style="transition-delay: 0.4s">
-                    <div class="project-card-inner relative aspect-[3/4] overflow-hidden rounded-sm bg-zinc-900">
-                        <img src="https://leapfrog.com.eg/wp-content/uploads/2023/08/Gilan-Fahmy.jpg" alt="Gilan Fahmy" class="absolute inset-0 w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
-                        <div class="absolute bottom-0 left-0 p-8 w-full">
-                            <p class="text-brand-emerald font-bold text-[10px] uppercase tracking-widest mb-1">Strategy Director</p>
-                            <h3 class="font-display text-2xl font-bold uppercase tracking-tight text-white">Gilan Fahmy</h3>
-                        </div>
+                <div class="group">
+                    <div class="relative aspect-square overflow-hidden rounded-3xl mb-6">
+                        <img src="https://leapfrog.com.eg/wp-content/uploads/2023/08/Gilan-Fahmy.jpg" alt="Gilan Fahmy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-110 group-hover:scale-100">
+                        <div class="absolute inset-0 bg-emerald/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     </div>
+                    <h3 class="font-syne text-2xl font-bold uppercase">Gilan Fahmy</h3>
+                    <p class="text-emerald font-outfit uppercase tracking-widest text-sm">Account Director</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="py-40 bg-white text-black relative">
-        <div class="container mx-auto px-6">
-            <div class="max-w-5xl">
-                <h2 id="footer-cta" class="font-display text-[10vw] font-black uppercase tracking-tighter leading-[0.8] mb-20">
-                    Ready to <br><span class="text-brand-emerald italic">Leap?</span>
-                </h2>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-start">
-                    <div class="space-y-12">
-                        <div>
-                            <p class="text-[10px] font-black uppercase tracking-widest text-black/40 mb-4">Contact</p>
-                            <a href="mailto:hello@leapfrog.com.eg" class="text-4xl font-display font-bold hover:text-brand-emerald transition-colors">hello@leapfrog.com.eg</a>
-                        </div>
-                        <div>
-                            <p class="text-[10px] font-black uppercase tracking-widest text-black/40 mb-4">Cairo HQ</p>
-                            <p class="text-2xl font-medium">New Cairo, Egypt</p>
-                        </div>
-                    </div>
-                    
-                    <div class="space-y-12">
-                        <p id="footer-sub" class="text-xl leading-relaxed text-black/60">
-                            We don't just follow trends. We set the pace. Be one jump ahead of the competition with Leapfrog.
-                        </p>
-                        <button class="px-12 py-6 bg-black text-white font-display font-black uppercase tracking-[0.3em] text-xs hover:bg-brand-emerald transition-all duration-500">
-                            Start Project
-                        </button>
-                    </div>
-                </div>
+    <footer class="py-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="flex items-center gap-3">
+                <img src="https://leapfrog.com.eg/wp-content/uploads/2024/08/Leapfrog-512-2-300x300.jpg" alt="Leapfrog Logo" class="h-10 w-10 rounded-full">
+                <span class="font-syne font-bold text-xl tracking-tighter uppercase">Leapfrog</span>
             </div>
-            
-            <div class="mt-40 pt-10 border-t border-black/10 flex flex-col md:flex-row justify-between items-center text-[10px] font-black uppercase tracking-widest text-black/40 gap-8">
-                <div class="flex gap-8">
-                    <a href="#" class="hover:text-brand-emerald">Instagram</a>
-                    <a href="#" class="hover:text-brand-emerald">LinkedIn</a>
-                    <a href="#" class="hover:text-brand-emerald">Facebook</a>
-                </div>
-                <span>© 2026 Leapfrog Advertising. All Rights Reserved.</span>
+            <p class="text-gray-500 font-outfit">© 2026 Leapfrog Advertising Agency. Ideas that Work.</p>
+            <div class="flex gap-8 font-syne text-sm uppercase tracking-widest">
+                <a href="#" class="hover:text-emerald">Instagram</a>
+                <a href="#" class="hover:text-emerald">LinkedIn</a>
+                <a href="#" class="hover:text-emerald">Vimeo</a>
             </div>
         </div>
     </footer>
 
     <script>
-        // Lucide
-        lucide.createIcons();
-
-        // GSAP Initialization
-        gsap.registerPlugin(ScrollTrigger);
-
         // Custom Cursor
-        const cursor = document.getElementById('custom-cursor');
+        const cursor = document.getElementById('cursor');
         document.addEventListener('mousemove', (e) => {
             gsap.to(cursor, {
-                x: e.clientX - 10,
-                y: e.clientY - 10,
+                x: e.clientX,
+                y: e.clientY,
                 duration: 0.1
             });
         });
 
-        document.querySelectorAll('a, button, .project-card').forEach(el => {
-            el.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
-            el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                gsap.to(cursor, { scale: 3, opacity: 0.3 });
+            });
+            el.addEventListener('mouseleave', () => {
+                gsap.to(cursor, { scale: 1, opacity: 1 });
+            });
         });
 
         // Animations
-        window.addEventListener('load', () => {
-            const tl = gsap.timeline();
-            tl.from(".hero-reveal", {
-                y: 100,
-                opacity: 0,
-                duration: 1.2,
-                stagger: 0.1,
-                ease: "expo.out"
-            });
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.to('.text-reveal', {
+            y: 0,
+            duration: 1.5,
+            ease: 'expo.out',
+            stagger: 0.2,
+            delay: 0.5
         });
 
-        gsap.utils.toArray('.reveal-up').forEach(elem => {
-            gsap.to(elem, {
-                scrollTrigger: {
-                    trigger: elem,
-                    start: 'top 85%',
-                    toggleActions: 'play none none none'
-                },
-                y: 0,
-                opacity: 1,
-                duration: 1.5,
-                ease: 'expo.out'
-            });
+        gsap.to('#hero-sub, #hero-cta', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            delay: 1.2
         });
 
-        // Parallax for project cards
-        gsap.utils.toArray('.project-card').forEach(card => {
-            gsap.to(card.querySelector('img'), {
-                scrollTrigger: {
-                    trigger: card,
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: true
-                },
-                y: 30,
-                ease: 'none'
-            });
-        });
-
-        // Bilingual Logic
-        let isArabic = false;
-        const translations = {
-            en: {
-                label: 'Integrated Marketing Agency',
-                title: '<div class="overflow-hidden"><span class="hero-reveal inline-block">Ideas That</span></div><div class="overflow-hidden"><span class="hero-reveal inline-block text-outline">Work</span></div>',
-                sub: 'Specializing in Events & Marketing. One jump ahead of the competition.',
-                teamHeader: 'The <br><span class="text-brand-emerald">Architects</span>',
-                footerCta: 'Ready to <br><span class="text-brand-emerald italic">Leap?</span>',
-                footerSub: 'We don\'t just follow trends. We set the pace. Be one jump ahead of the competition with Leapfrog.',
-                btn: 'Arabic'
+        // Language Toggle
+        let currentLang = 'EN';
+        const content = {
+            EN: {
+                heroTitle: 'Ideas That <span class="text-emerald">Work.</span>',
+                heroSub: 'A group of passionate & creative collaborators delivering exceptional expertise across Africa, Middle East & GCC.',
+                aboutHeading: 'The <span class="text-emerald">Narrative.</span>',
+                servicesHeading: 'Our <span class="text-emerald">Power.</span>',
+                clientsHeading: 'The <span class="text-emerald">Network.</span>',
+                teamHeading: 'The <span class="text-emerald">Minds.</span>'
             },
-            ar: {
-                label: 'وكالة تسويق متكاملة',
-                title: '<div class="overflow-hidden"><span class="hero-reveal inline-block">أفكار</span></div><div class="overflow-hidden"><span class="hero-reveal inline-block text-outline text-brand-emerald">تعمل</span></div>',
-                sub: 'متخصصون في الفعاليات والتسويق. دائماً متقدمون بخطوة واحدة.',
-                teamHeader: 'الفريق <br><span class="text-brand-emerald">القيادي</span>',
-                footerCta: 'هل أنت مستعد <br><span class="text-brand-emerald italic">للقفز؟</span>',
-                footerSub: 'نحن لا نتبع الاتجاهات فقط. نحن نحدد الوتيرة. كن دائماً سباقاً مع ليبفروج.',
-                btn: 'English'
+            AR: {
+                heroTitle: 'أفكار <span class="text-emerald">فعالة.</span>',
+                heroSub: 'مجموعة من المبدعين الشغوفين يقدمون خبرات استثنائية في أفريقيا والشرق الأوسط والخليج العربي.',
+                aboutHeading: 'القصة <span class="text-emerald">كاملة.</span>',
+                servicesHeading: 'قدراتنا <span class="text-emerald">المتكاملة.</span>',
+                clientsHeading: 'شبكة <span class="text-emerald">العملاء.</span>',
+                teamHeading: 'عقول <span class="text-emerald">مبدعة.</span>'
             }
         };
 
-        function toggleLanguage() {
-            isArabic = !isArabic;
-            const lang = isArabic ? 'ar' : 'en';
-            document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+        function toggleLang() {
+            currentLang = currentLang === 'EN' ? 'AR' : 'EN';
+            document.documentElement.dir = currentLang === 'AR' ? 'rtl' : 'ltr';
+            document.body.classList.toggle('arabic', currentLang === 'AR');
+            document.getElementById('lang-toggle').innerText = currentLang === 'EN' ? 'AR' : 'EN';
             
-            if (isArabic) {
-                document.body.classList.add('font-arabic');
-            } else {
-                document.body.classList.remove('font-arabic');
-            }
-
-            const t = translations[lang];
-            document.getElementById('hero-label').innerText = t.label;
-            document.getElementById('hero-title').innerHTML = t.title;
-            document.getElementById('hero-sub').innerText = t.sub;
-            document.getElementById('team-header').innerHTML = t.teamHeader;
-            document.getElementById('footer-cta').innerHTML = t.footerCta;
-            document.getElementById('footer-sub').innerText = t.footerSub;
-            document.getElementById('lang-btn-text').innerText = t.btn;
-            
-            // Re-run simple entry animation for text
-            gsap.from("#hero-title span", { y: 50, opacity: 0, duration: 1, ease: "expo.out" });
+            document.getElementById('hero-title').innerHTML = content[currentLang].heroTitle;
+            document.getElementById('hero-sub').innerText = content[currentLang].heroSub;
+            document.getElementById('about-heading').innerHTML = content[currentLang].aboutHeading;
+            document.getElementById('services-heading').innerHTML = content[currentLang].servicesHeading;
+            document.getElementById('clients-heading').innerHTML = content[currentLang].clientsHeading;
+            document.getElementById('team-heading').innerHTML = content[currentLang].teamHeading;
         }
     </script>
 </body>
